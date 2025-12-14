@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Good Morning Puja ☀️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  /* Background image optional, fallback gradient */
+  background: url('puja_photo.jpg') no-repeat center center fixed;
+  background-size: cover;
+  font-family: cursive; /* safe system cursive, no error */
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Start Button */
+#startBtn{
+  margin-top:40vh;
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff5e78;
+  color:white;
+  cursor:pointer;
+}
+
+/* Content */
+#content{
+  display:none;
+}
+
+/* Top text */
+h1{
+  margin-top:20px;
+  color:#4B0082;  /* Indigo color */
+  font-family: cursive; /* safe font */
+  font-size:48px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+/* Floating wish */
+.wish{
+  position:fixed;
+  left:50%;
+  top:60%;
+  transform:translate(-50%,-50%);
+  font-size:30px;
+  font-weight:bold;
+  color:black;
+  background:rgba(255,255,255,0.9);
+  padding:14px 22px;
+  border-radius:20px;
+  box-shadow:0 0 15px rgba(0,0,0,0.4);
+  animation:floatUp 4s ease-out forwards;
+}
+
+@keyframes floatUp{
+  0%{opacity:0; transform:translate(-50%,30px);}
+  10%{opacity:1;}
+  100%{opacity:0; transform:translate(-50%,-140px);}
+}
+
+/* Floating emojis */
+.floating{
+  position:fixed;
+  bottom:-10px;
+  font-size:24px;
+  animation:rise 5s linear infinite;
+}
+
+@keyframes rise{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">☀️ Tap to Start</button>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="morning.mp3" type="audio/mpeg">
+</audio>
+
+<div id="content">
+  <h1>☀️ Good Morning Puja ❤️ ☀️</h1>
+  <p>Start your day with a smile 😊</p>
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const content = document.getElementById("content");
+const music = document.getElementById("music");
+
+startBtn.onclick = () => {
+  startBtn.style.display = "none";
+  content.style.display = "block";
+  music.volume = 0.4;
+  music.play();
+  floatingEmojis();
+  wishes();
+};
+
+/* Wishes list */
+let texts = [
+  "Good Morning Puja ☀️",
+  "Have a beautiful day ❤️",
+  "Smile & stay happy 😊",
+  "Take care Puja 💕",
+  "Khud ka dhyan rakhna 🌸",
+  "Drink water & stay healthy 💧",
+  "Miss you, have a lovely day 💖"
+];
+let i = 0;
+
+/* Floating wishes */
+function wishes() {
+  setInterval(() => {
+    let w = document.createElement("div");
+    w.className = "wish";
+    document.body.appendChild(w);
+
+    let t = texts[i];
+    let x = 0;
+    let type = setInterval(() => {
+      w.innerHTML += t.charAt(x);
+      x++;
+      if(x >= t.length) clearInterval(type);
+    }, 80);
+
+    setTimeout(() => w.remove(), 4000);
+    i = (i + 1) % texts.length;
+  }, 4500);
+}
+
+/* Floating emojis */
+function floatingEmojis() {
+  let emojis = ["☀️","🌸","☕","❤️"];
+  setInterval(() => {
+    let f = document.createElement("div");
+    f.className = "floating";
+    f.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (Math.random() * 30 + 15) + "px";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
